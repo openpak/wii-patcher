@@ -15,9 +15,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    container: devkitpro/devkitppc:latest
+    container: devkitpro/devkitppc:latest@sha256:04bab308c032848c1ca5a09c02b4aaa4d505efd7996aab05b9a4eb15231b2868
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - run: apt-get update -qq && apt-get install -y -qq python3-cryptography zip >/dev/null
       - run: printf '%s' "$KEY" > misc/private-key-OUT.pem
         env:
@@ -37,7 +37,7 @@ jobs:
           (cd pkg && zip -qr ../out/OpenPak-Wii-Patcher.zip apps)
           (cd patch/build && zip -q ../../out/openpak-wfc-gecko-codes.zip *.txt)
           ls -la out
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: openpak-wfc-patcher
           path: out/*
